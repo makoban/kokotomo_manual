@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ココトモAI LINE操作説明書</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Brand Colors (Purple Theme) */
+            --primary: #6b66c8;
+            --bg-color: #f5f6fa;
+            --text-main: #333;
+            --text-sub: #666;
+            
+            /* LINE Colors (For Mocks) */
+            --line-bg: #8bacc9; 
+            --line-green: #06c755;
+            --line-user-bubble: #95ec69;
+            --line-bot-bubble: #ffffff;
+            --line-text: #111;
+
+            /* Layout */
+            --sidebar-width: 260px;
+            --card-radius: 16px;
+            --shadow: 0 4px 15px rgba(107, 102, 200, 0.08);
+        }
+
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; display: flex; min-height: 100vh; line-height: 1.6; }
+        
+        /* Sidebar */
+        .sidebar { width: var(--sidebar-width); background: white; position: fixed; height: 100vh; border-right: 1px solid #eee; overflow-y: auto; z-index: 100; }
+        .brand { padding: 25px; font-weight: 700; font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #eee; }
+        .menu { list-style: none; padding: 20px 10px; margin: 0; }
+        .menu li { margin-bottom: 5px; }
+        .menu a { display: flex; align-items: center; padding: 12px 15px; color: var(--text-sub); text-decoration: none; border-radius: 10px; font-weight: 500; transition: all 0.2s; }
+        .menu a i { width: 28px; font-size: 1.1rem; color: #b0b0b0; }
+        .menu a:hover, .menu a.active { background-color: #f0f1ff; color: var(--primary); }
+        .menu a:hover i, .menu a.active i { color: var(--primary); }
+
+        /* Main Content */
+        .main { margin-left: var(--sidebar-width); flex: 1; padding: 40px 5%; }
+        .doc-header { margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .doc-header h1 { font-size: 2rem; color: var(--primary); margin: 0; }
+        .doc-meta { color: #888; font-size: 0.9rem; margin-top: 10px; }
+
+        .card { background: white; border-radius: var(--card-radius); padding: 40px; box-shadow: var(--shadow); margin-bottom: 40px; }
+        h2 { font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 30px; }
+        h3 { font-size: 1.2rem; margin-top: 30px; border-left: 5px solid var(--primary); padding-left: 15px; margin-bottom: 15px; color: #444; }
+        p { margin-bottom: 1.5rem; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 0.95rem; }
+        th { background-color: #f8f9fa; text-align: left; padding: 12px; color: var(--text-sub); font-weight: 600; border-bottom: 2px solid #eee; width: 30%; }
+        td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+
+        /* LINE Mocks */
+        .line-mock { background-color: var(--line-bg); padding: 20px 20px 80px 20px; border-radius: 12px; max-width: 380px; margin: 20px auto; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #ddd; position: relative; overflow: hidden; }
+        .line-header-mock { text-align: center; color: white; font-weight: bold; margin-bottom: 15px; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
+        .chat-row { display: flex; margin-bottom: 15px; align-items: flex-start; }
+        .chat-row.user { justify-content: flex-end; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-right: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .bubble { padding: 10px 14px; border-radius: 15px; position: relative; max-width: 80%; box-shadow: 0 1px 2px rgba(0,0,0,0.1); line-height: 1.4; white-space: pre-wrap; }
+        .bubble-bot { background: var(--line-bot-bubble); color: var(--line-text); border-top-left-radius: 0; }
+        .bubble-user { background: var(--line-user-bubble); color: var(--line-text); border-top-right-radius: 0; }
+        .flex-card { background: white; border-radius: 12px; overflow: hidden; width: 240px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .flex-header { background: #7d77d6; color: white; padding: 12px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .flex-body { padding: 15px; font-size: 13px; color: #333; }
+        .flex-label { color: #888; font-size: 11px; margin-bottom: 2px; }
+        .flex-val { margin-bottom: 8px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        .flex-alert { color: #e74c3c; font-size: 11px; margin-top: 10px; display: flex; align-items: center; gap: 3px; font-weight: bold;}
+        .flex-btn-group { display: flex; border-top: 1px solid #eee; }
+        .flex-btn { flex: 1; text-align: center; padding: 12px 0; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .btn-green { color: white; background: var(--line-green); }
+        .btn-gray { color: #555; background: #eee; }
+        
+        .quick-reply-container { position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,0.05); padding: 10px; display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+        .quick-reply-container::-webkit-scrollbar { display: none; }
+        .quick-reply-pill { background: white; color: #444; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border: 1px solid #ccc; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        .quick-reply-pill i { color: var(--primary); }
+
+        .step-list { list-style: none; padding: 0; counter-reset: step; }
+        .step-list li { position: relative; padding-left: 45px; margin-bottom: 12px; }
+        .step-list li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--primary); color: white; border-radius: 50%; text-align: center; line-height: 28px; font-weight: bold; font-size: 14px; }
+
+        .box { padding: 15px 20px; border-radius: 8px; margin: 20px 0; font-size: 0.95rem; border-left: 4px solid; display: flex; gap: 15px; align-items: flex-start; }
+        .box-warn { background: #fff3cd; border-color: #ffc107; color: #856404; }
+        .box-info { background: #e3f2fd; border-color: #2196f3; color: #0d47a1; }
+
+        /* Back Button */
+        .btn-home-container { text-align: center; margin: 60px 0 20px; }
+        .btn-home { display: inline-block; padding: 12px 40px; border: 2px solid var(--primary); color: var(--primary); text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s; background: white; }
+        .btn-home:hover { background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(107, 102, 200, 0.2); }
+
+        footer { margin-top: 60px; padding-top: 30px; border-top: 1px solid #eee; text-align: center; color: var(--text-sub); font-size: 0.9rem; }
+        .footer-links { margin: 20px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-sub); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--primary); text-decoration: underline; }
+        .footer-links span { color: #ccc; }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 20px; }
+            .line-mock { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="brand"><i class="fa-brands fa-line" style="color:var(--line-green); font-size:1.5rem;"></i> ココトモAI</div>
+        <ul class="menu">
+            <li><a href="#intro"><i class="fa-solid fa-house"></i> はじめに</a></li>
+            <li><a href="#message"><i class="fa-regular fa-paper-plane"></i> メッセージ送信</a></li>
+            <li><a href="#consult"><i class="fa-regular fa-comments"></i> 悩み相談</a></li>
+            <li><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i> 過去の記録</a></li>
+            <li><a href="#report"><i class="fa-solid fa-chart-pie"></i> 相談通信簿</a></li>
+            <li><a href="#profile"><i class="fa-regular fa-id-card"></i> プロフィール</a></li>
+            <li><a href="#search"><i class="fa-solid fa-magnifying-glass"></i> 資料検索</a></li>
+            <li><a href="#emergency"><i class="fa-solid fa-truck-medical"></i> 緊急時の対応</a></li>
+            <li><a href="#faq"><i class="fa-regular fa-circle-question"></i> よくある質問</a></li>
+        </ul>
+    </nav>
+
+    <div class="main">
+        <header class="doc-header">
+            <h1>LINE Bot 操作説明書</h1>
+            <div class="doc-meta"><span>Ver 1.0</span> | <span>従業員様向け</span></div>
+        </header>
+
+        <section id="intro" class="card">
+            <h2>🐱 ココトモAIとは</h2>
+            <p>ココトモAIは、LINE上で動作する企業向けメンタルヘルスサポートAIです。<br>画面下部のメニュー（QuickReply）から各機能を利用できます。</p>
+            <div class="line-mock"><div class="line-header-mock"><span>14:30</span><span>ココトモちゃん</span><i class="fa-solid fa-bars"></i></div><div class="chat-row"><div class="avatar">🐱</div><div class="bubble bubble-bot">こんにちは！何かお手伝いできることはありますか？</div></div><div class="quick-reply-container"><div class="quick-reply-pill"><i class="fa-regular fa-paper-plane"></i> 💬メッセージ送信</div><div class="quick-reply-pill"><i class="fa-regular fa-comments"></i> 💭悩み相談</div><div class="quick-reply-pill"><i class="fa-solid fa-clock-rotate-left"></i> 📋過去の記録</div><div class="quick-reply-pill"><i class="fa-solid fa-chart-pie"></i> 📊相談通信簿</div></div></div>
+            <h3>📋 メニュー一覧</h3>
+            <table><tr><th>💬 メッセージ送信</th><td>同僚や上司に匿名/実名でメッセージを送信</td></tr><tr><th>💭 悩み相談</th><td>5W1H形式で悩みを整理・記録、AIがスコアリング</td></tr><tr><th>📋 過去の記録</th><td>これまでの相談記録を一覧表示</td></tr><tr><th>📊 相談通信簿</th><td>組織全体と個人のストレス傾向を可視化</td></tr><tr><th>👤 プロフィール</th><td>自分のプロフィールを確認・編集</td></tr><tr><th>📚 厚労省資料検索</th><td>厚生労働省の公式資料から情報を検索</td></tr><tr><th>🏢 社内資料検索</th><td>会社独自の資料やマニュアルを検索</td></tr></table>
+        </section>
+
+        <section id="message" class="card">
+            <h2>💬 メッセージ送信</h2>
+            <p>同僚や上司にBOT経由でメッセージを送信できます。匿名送信も可能で、AI検閲により誹謗中傷を防止します。</p>
+            <h3>■ 操作手順</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+                <div style="flex: 1; min-width: 300px;">
+                    <ol class="step-list"><li>メニューから「💬メッセージ送信」をタップ</li><li>送信先の名前を入力（例: 山田、田中課長）</li><li>候補が表示されたら、番号を選択</li><li>「匿名で送信」または「実名で送信」を選択</li><li>「悩み相談結果」または「自由記入」を選択</li><li>メッセージ内容を入力</li><li>確認画面で「送信」をタップ</li><li>AI検閲後、相手に送信されます</li></ol>
+                    <div class="box box-warn"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>AI検閲について</strong><br>誹謗中傷や不適切な内容はAI検閲により送信できません。</div></div>
+                    <div class="box box-info"><i class="fa-solid fa-reply"></i><div><strong>返信について</strong><br>受信者は1回だけ返信可能です。返信は実名で届きます。</div></div>
+                </div>
+                <div class="line-mock"><div class="line-header-mock"><span>14:30</span><span>ココトモちゃん</span><span></span></div><div class="chat-row user"><div class="bubble bubble-user">匿名で送信します</div></div><div class="chat-row"><div class="avatar">🐱</div><div class="flex-card"><div class="flex-header"><i class="fa-solid fa-envelope"></i> 送信内容確認</div><div class="flex-body"><div class="flex-label">送信者</div><div class="flex-val">🎭 匿名</div><div class="flex-label">リスク</div><div class="flex-val"><span style="color:green">●</span> 低</div><div class="flex-label">【概要】</div><div style="margin-bottom:10px;">会議室での件についての相談です...</div><div class="flex-alert"><i class="fa-solid fa-triangle-exclamation"></i> 管理者に送信されます</div></div><div class="flex-btn-group"><div class="flex-btn btn-green">✅ 送信する</div><div class="flex-btn btn-gray">キャンセル</div></div></div></div><div class="quick-reply-container"><div class="quick-reply-pill">✅ 送信する</div><div class="quick-reply-pill">キャンセル</div></div></div>
+            </div>
+        </section>
+
+        <section id="consult" class="card">
+            <h2>💭 悩み相談（相談記録）</h2>
+            <p>悩みを5W1H形式で整理し、AIがストレススコアを算出します。記録は後から振り返ることができます。</p>
+            <h3>■ 操作手順</h3>
+            <ol class="step-list"><li>メニューから「💭悩み相談」をタップ</li><li>「はい、お願い」を選択して開始</li><li>6つの質問に順番に回答</li></ol>
+            <h3>■ 質問内容（5W1H）</h3>
+            <table><tr><th>#</th><th>質問</th><th>入力例</th></tr><tr><td>1</td><td>いつ？（When）</td><td>今日、昨日、今週、先月以前、ずっと続いている</td></tr><tr><td>2</td><td>どこで？（Where）</td><td>オフィス、会議室、リモート中、通勤中</td></tr><tr><td>3</td><td>誰が？（Who）</td><td>上司、同僚、部下、お客様、自分自身</td></tr><tr><td>4</td><td>何があった？（What）</td><td>できるだけ詳しくお聞かせください</td></tr><tr><td>5</td><td>どう対応した？（How）</td><td>我慢した、相談した、反論した、何もできなかった</td></tr><tr><td>6</td><td>なぜそうなった？（Why）</td><td>思い当たる原因があれば（わからなくてもOK）</td></tr></table>
+            <div class="box box-info"><i class="fa-solid fa-chart-bar"></i><div><strong>スコアリング結果</strong><br>相談完了後、AIが厚労省基準に基づいて3領域でスコアを算出します：<ul><li>仕事のストレス要因（仕事量、対人関係、ハラスメント等）</li><li>心身のストレス反応（疲労感、不安、抑うつ等）</li><li>周囲のサポート不足（上司・同僚からの支援不足等）</li></ul></div></div>
+            <div class="box box-warn"><i class="fa-regular fa-circle-xmark"></i><div>途中でキャンセルしたい場合は「キャンセル」ボタンをタップしてください</div></div>
+        </section>
+
+        <section id="history" class="card">
+            <h2>📋 過去の記録</h2>
+            <p>これまでに記録した相談内容を一覧で確認できます。</p>
+            <h3>■ 操作手順</h3>
+            <ol class="step-list"><li>メニューから「📋過去の記録」をタップ</li><li>相談記録がカルーセル形式で表示されます</li><li>見たい記録をタップすると詳細を確認</li></ol>
+            <h3>■ 表示される情報</h3>
+            <ul><li>相談日時</li><li>相談内容の要約</li><li>ストレススコア（3領域）</li><li>リスクレベル（低/中/高/緊急）</li></ul>
+        </section>
+
+        <section id="report" class="card">
+            <h2>📊 相談通信簿</h2>
+            <p>組織全体と個人のストレス傾向をグラフで可視化します。スマホブラウザで閲覧します。</p>
+            <h3>■ 操作手順</h3>
+            <ol class="step-list"><li>メニューから「📊相談通信簿」をタップ</li><li>専用URLが発行されます</li><li>リンクをタップしてブラウザで閲覧</li></ol>
+            <h3>■ 表示される情報</h3>
+            <table><tr><th>【組織全体】</th><td><ul><li>総合ストレス指数（0-100点）</li><li>高ストレス者率（%）</li><li>相談件数</li><li>3領域の内訳</li></ul></td></tr><tr><th>【あなたの記録】</th><td><ul><li>あなたの総合スコア</li><li>相談回数</li></ul></td></tr></table>
+            <div class="box box-info"><i class="fa-solid fa-user-shield"></i><div>組織データは匿名集計です。個人が特定されることはありません。</div></div>
+        </section>
+
+        <section id="profile" class="card">
+            <h2>👤 プロフィール</h2>
+            <p>自分のプロフィール（名前・部署・役職）を確認・編集できます。</p>
+            <h3>■ 確認する場合</h3>
+            <ol class="step-list"><li>メニューから「👤プロフィール」をタップ</li><li>現在のプロフィールが表示されます</li></ol>
+            <h3>■ 編集する場合</h3>
+            <ol class="step-list"><li>「プロフィール変更」をタップ</li><li>変更したい項目を入力</li><li>入力完了後、保存されます</li></ol>
+            <h3>■ 表示/編集できる項目</h3>
+            <ul><li>お名前（フルネーム）</li><li>部署名</li><li>役職</li></ul>
+        </section>
+
+        <section id="search" class="card">
+            <h2>📚 資料検索（社内・厚労省）</h2>
+            <h3>📚 厚労省資料検索</h3>
+            <p>厚生労働省の公式資料（ストレスチェック制度、職場復帰支援等）から情報を検索できます。</p>
+            <h4>操作手順</h4>
+            <ol class="step-list"><li>メニューから「📚厚労省資料」をタップ</li><li>検索したいキーワードを入力</li><li>関連する厚労省資料から回答が生成されます</li></ol>
+            <div class="box box-info"><i class="fa-solid fa-magnifying-glass"></i><div><strong>検索できる資料:</strong> ストレスチェック制度導入ガイド、職場における心の健康づくり、職場復帰支援の手引き、職場改善ガイドラインなど<br><strong>検索例:</strong> 「パワハラの定義を教えて」「休職から復帰する手順は？」「ストレスチェックの実施方法」など</div></div>
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+            <h3>🏢 社内資料検索</h3>
+            <p>会社独自にアップロードされた資料やマニュアルから情報を検索できます。</p>
+            <h4>操作手順</h4>
+            <ol class="step-list"><li>メニューから「🏢社内資料」をタップ</li><li>検索したいキーワードを入力</li><li>社内資料から回答が生成されます</li></ol>
+            <div class="line-mock"><div class="line-header-mock"><span>10:36</span><span>ココトモちゃん</span><span></span></div><div class="chat-row user"><div class="bubble bubble-user">有給申請の方法</div></div><div class="chat-row"><div class="avatar">🐱</div><div class="bubble bubble-bot">就業規則によると、有給休暇の申請は原則として「3日前まで」に「勤怠管理システム」から行う必要があります。</div></div><div class="quick-reply-container"><div class="quick-reply-pill">社内資料</div><div class="quick-reply-pill">厚労省資料</div></div></div>
+            <div class="box box-warn"><i class="fa-solid fa-circle-exclamation"></i><div>検索できる資料は会社ごとに異なります。詳細は管理者にお問い合わせください。</div></div>
+            <p><strong>検索例:</strong> 「有給申請の方法」「経費精算のやり方」「新人研修の内容」など</p>
+        </section>
+
+        <section id="emergency" class="card" style="border-left: 5px solid #dc3545;">
+            <h2 style="color: #dc3545; border-color: #ffdce0;">🆘 緊急時の対応</h2>
+            <p>「死にたい」「消えたい」などの緊急性の高いメッセージを検知すると、AIが即座に対応します。</p>
+            <h3>■ 緊急時の流れ</h3>
+            <ol class="step-list"><li>AIが緊急キーワードを検知</li><li>寄り添いのメッセージを即座に返信</li><li>専門の相談窓口を案内</li><li>必要に応じて管理者にアラート通知</li></ol>
+            <p style="font-weight:bold; font-size:1.1rem; color:#dc3545; text-align:center; border:2px solid #dc3545; padding:15px; border-radius:10px;">📞 相談窓口: よりそいホットライン 0120-279-338（24時間対応）</p>
+        </section>
+
+        <section id="faq" class="card">
+            <h2>❓ よくある質問</h2>
+            <div style="margin-bottom: 25px;"><h4 style="margin:0 0 5px 0; color:var(--primary);"><i class="fa-solid fa-circle-question"></i> Q: 相談内容は誰かに見られますか？</h4><p style="margin:0;">A: 相談内容は暗号化されて保存されます。管理者が個別の会話内容を閲覧することはできません。ただし、緊急性が高い場合（自殺念慮等）は管理者にアラートが通知される場合があります。</p></div>
+            <div style="margin-bottom: 25px;"><h4 style="margin:0 0 5px 0; color:var(--primary);"><i class="fa-solid fa-circle-question"></i> Q: 匿名でメッセージを送っても相手にバレませんか？</h4><p style="margin:0;">A: 匿名送信を選択すると、相手には「匿名」と表示されます。ただし、システム内部では送信者を記録しています。</p></div>
+            <div style="margin-bottom: 25px;"><h4 style="margin:0 0 5px 0; color:var(--primary);"><i class="fa-solid fa-circle-question"></i> Q: 相談記録を削除できますか？</h4><p style="margin:0;">A: はい、削除できます。相談記録フロー中はいつでも「キャンセル」ボタンで記録を削除できます。また、完了した記録も削除可能です。</p></div>
+            <div><h4 style="margin:0 0 5px 0; color:var(--primary);"><i class="fa-solid fa-circle-question"></i> Q: 利用できなくなりました。なぜですか？</h4><p style="margin:0;">A: 契約ユーザー数を超過している可能性があります。管理者にお問い合わせください。</p></div>
+        </section>
+        
+        <div class="btn-home-container">
+            <a href="index.html" class="btn-home"><i class="fa-solid fa-arrow-left"></i> トップページへ戻る</a>
+        </div>
+
+        <footer>
+            <h3>📞 お問い合わせ</h3>
+            <p>ご不明な点がございましたら、サポート窓口までお気軽にお問い合わせください。</p>
+            <div style="background: white; display: inline-block; padding: 20px 40px; border-radius: 12px; border: 2px solid #06c755; margin-top: 10px;">
+                <i class="fa-brands fa-line" style="color: #06c755; font-size: 2rem; margin-bottom: 10px;"></i><br>
+                <strong>ココトモAI サポート窓口 (LINE)</strong><br>
+                <span style="font-size: 1.2rem; font-weight: bold;">ID: @943wyjsl</span>
+            </div>
+            <div class="footer-links"><a href="利用規約.html">利用規約</a><span>|</span><a href="ポリシー.html">プライバシーポリシー</a><span>|</span><a href="#">特定商取引法に基づく表記</a></div>
+            <p style="color:#aaa;">ココトモAI - 企業向けメンタルヘルスサポート</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

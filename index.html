@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ココトモAI ドキュメントポータル</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6b66c8;
+            --primary-gradient: linear-gradient(135deg, #8e8adb 0%, #6b66c8 100%);
+            --bg-color: #f5f6fa;
+            --text-main: #333;
+            --card-hover: #f0f1ff;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        .portal-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .portal-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .portal-header h1 {
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            color: var(--primary);
+        }
+        .portal-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Grid Layout */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(107, 102, 200, 0.08);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(107, 102, 200, 0.15);
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .menu-card:hover .icon-box {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .arrow-link {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding-top: 50px;
+            text-align: center;
+            color: #999;
+            font-size: 0.85rem;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .footer-links span { color: #ccc; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .portal-header h1 { font-size: 1.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="portal-header">
+        <i class="fa-regular fa-building"></i>
+        <h1>ココトモAI ドキュメント</h1>
+        <p>操作マニュアルおよび規約類へアクセスできます</p>
+    </header>
+
+    <div class="menu-grid">
+        <a href="お客様管理画面説明書.html" class="menu-card">
+            <div class="icon-box"><i class="fa-solid fa-desktop"></i></div>
+            <h2 class="card-title">管理者マニュアル</h2>
+            <p class="card-desc">管理画面の操作方法、ユーザー管理、アラート対応などの手順を解説しています。</p>
+            <div class="arrow-link">見る <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <a href="LINE操作説明書.html" class="menu-card">
+            <div class="icon-box"><i class="fa-brands fa-line"></i></div>
+            <h2 class="card-title">LINE操作説明書</h2>
+            <p class="card-desc">従業員様向けのマニュアルです。メッセージ送信、悩み相談、資料検索などの使い方です。</p>
+            <div class="arrow-link">見る <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <a href="利用規約.html" class="menu-card">
+            <div class="icon-box"><i class="fa-solid fa-file-contract"></i></div>
+            <h2 class="card-title">利用規約</h2>
+            <p class="card-desc">サービスの利用条件、免責事項、禁止事項などを定めた規約全文です。</p>
+            <div class="arrow-link">確認する <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <a href="ポリシー.html" class="menu-card">
+            <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2 class="card-title">プライバシーポリシー</h2>
+            <p class="card-desc">個人情報の取り扱い、利用目的、管理体制についての方針です。</p>
+            <div class="arrow-link">確認する <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+
+        <a href="tokusho.html" class="menu-card">
+            <div class="icon-box"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h2 class="card-title">特定商取引法に基づく表記</h2>
+            <p class="card-desc">販売業者、連絡先、支払方法、キャンセルポリシーなどの法定表記です。</p>
+            <div class="arrow-link">確認する <i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="利用規約.html">利用規約</a>
+            <span>|</span>
+            <a href="ポリシー.html">プライバシーポリシー</a>
+            <span>|</span>
+            <a href="tokusho.html">特定商取引法に基づく表記</a>
+        </div>
+        &copy; 2025 ココトモAI - 企業向けメンタルヘルスサポート
+    </footer>
+
+</body>
+</html>

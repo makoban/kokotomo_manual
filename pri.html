@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>利用規約・同意 | ココトモAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6b66c8;
+            --bg-color: #f5f6fa;
+            --text-main: #333;
+            --text-sub: #666;
+            --border: #e0e0e0;
+            --card-radius: 12px;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px; /* PC用余白 */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+        header p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 30px; /* PC用カード内余白 */
+            box-shadow: 0 4px 15px rgba(107, 102, 200, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        /* 3 Points Section */
+        .point-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .point-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .point-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            flex-shrink: 0;
+            width: 40px;
+            text-align: center;
+        }
+        .point-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.05rem;
+        }
+        .point-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* Legal Text Box */
+        .legal-box {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #444;
+            /* スマホでのスクロール操作性を向上 */
+            -webkit-overflow-scrolling: touch; 
+        }
+        .legal-box h3 {
+            font-size: 1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        .legal-box h3:first-child { margin-top: 0; }
+        .legal-box ol, .legal-box ul { padding-left: 20px; margin-bottom: 15px; }
+        .legal-box li { margin-bottom: 5px; }
+
+        /* Action Area */
+        .action-area {
+            text-align: center;
+            margin-top: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            bottom: 20px;
+            border: 1px solid var(--primary);
+            z-index: 100;
+        }
+
+        .checkbox-wrapper {
+            display: inline-flex;
+            align-items: flex-start; /* スマホで折り返したときに位置を調整 */
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            user-select: none;
+            text-align: left;
+        }
+        .checkbox-wrapper input {
+            transform: scale(1.5);
+            accent-color: var(--primary);
+            margin-top: 4px; /* チェックボックスの位置調整 */
+            flex-shrink: 0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #8e8adb 0%, #6b66c8 100%);
+            color: white;
+            border: none;
+            padding: 18px 0; /* スマホ用に横幅いっぱいにするため変更 */
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(107, 102, 200, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 102, 200, 0.4);
+        }
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- スマホ向け最適化 (Responsive) --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px; /* 全体の余白を狭める */
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 20px; /* カード内の余白を狭める */
+            }
+            .action-area {
+                padding: 20px;
+                bottom: 10px; /* 下部に固定する際の位置調整 */
+                width: calc(100% - 30px); /* 画面幅に合わせる */
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .checkbox-wrapper {
+                font-size: 0.95rem; /* 同意文の文字サイズ調整 */
+            }
+            .btn-submit {
+                font-size: 1.1rem;
+                padding: 15px 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ココトモAI サービス利用確認</h1>
+        <p>安心してご利用いただくために、以下の内容をご確認・ご同意ください。</p>
+    </header>
+
+    <section class="card">
+        <div class="card-title">
+            <i class="fa-solid fa-star"></i> 重要なお知らせ（要約）
+        </div>
+        
+        <div class="point-item">
+            <div class="point-icon"><i class="fa-solid fa-robot"></i></div>
+            <div class="point-content">
+                <h4>1. AI回答への自己責任</h4>
+                <p>本サービスはAIによる自動応答です。回答には誤りが含まれる可能性があります。<strong>AIのアドバイスに基づく行動や判断の結果について、サービス提供元は責任を負いかねます。</strong>最終的な判断はご自身で行ってください。</p>
+            </div>
+        </div>
+
+        <div class="point-item">
+            <div class="point-icon"><i class="fa-solid fa-server"></i></div>
+            <div class="point-content">
+                <h4>2. 会話ログの利用目的</h4>
+                <p>会話内容（ログ）はシステムに保存されますが、<strong>「システムの不具合対応」や「AIの挙動修正」といった技術的な目的でのみ利用</strong>されます。原則として人間が興味本位で閲覧することはありません。</p>
+            </div>
+        </div>
+
+        <div class="point-item">
+            <div class="point-icon"><i class="fa-solid fa-id-card"></i></div>
+            <div class="point-content">
+                <h4>3. 必要情報の取得</h4>
+                <p>サービス提供のため、LINEアカウント名や所属部署など、必要最小限の個人情報を取得・保存します。これらは本サービスの運営以外の目的では使用しません。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-title">
+            <i class="fa-solid fa-file-contract"></i> 利用規約（全文）
+        </div>
+        <div class="legal-box">
+            <h3>第1条（適用）</h3>
+            <p>この利用規約（以下「本規約」といいます。）は、ココトモAI（以下「当社」といいます。）が提供するサービス（以下「本サービス」といいます。）の利用条件を定めるものです。</p>
+            
+            <h3>第2条（免責事項・非医療行為）</h3>
+            <ol>
+                <li>本サービスはAIを活用したメンタルヘルスサポートツールですが、<strong>医療行為または医療類似行為ではありません。</strong></li>
+                <li>本サービスが提供する情報の正確性、完全性、有効性について、当社は一切の保証をいたしません。</li>
+                <li>本サービスの利用により生じた損害（精神的苦痛、機会損失等を含みますがこれらに限られません）について、当社は故意または重過失がない限り責任を負いません。</li>
+            </ol>
+
+            <h3>第3条（禁止事項）</h3>
+            <p>ユーザーは、以下の行為をしてはなりません。</p>
+            <ol>
+                <li>法令または公序良俗に違反する行為</li>
+                <li>AIに対して過度に暴力的、性的、差別的なメッセージを送信する行為</li>
+                <li>本サービスの運営を妨害する行為</li>
+            </ol>
+
+            <h3>第4条（サービスの中断・停止）</h3>
+            <p>当社は、システムの保守点検や不可抗力等の理由により、事前の通知なく本サービスを中断・停止することがあります。</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-title">
+            <i class="fa-solid fa-shield-halved"></i> プライバシーポリシー（全文）
+        </div>
+        <div class="legal-box">
+            <h3>1. 収集する情報</h3>
+            <p>当社は、以下の情報を適法かつ公正な手段で取得します。</p>
+            <ul>
+                <li>ユーザー属性情報（LINEアカウント名、所属企業、部署、役職等）</li>
+                <li>サービス利用履歴および会話ログ（相談内容を含む）</li>
+            </ul>
+
+            <h3>2. 利用目的</h3>
+            <p>取得した個人情報は、以下の目的で利用します。</p>
+            <ol>
+                <li>本サービスの提供・運営・保守管理のため</li>
+                <li>システム不具合の調査・修正のため</li>
+                <li>AIの回答精度向上のための学習データとして（個人を特定できない形式に加工した上で利用）</li>
+                <li>生命・身体の保護が必要な緊急時の対応のため</li>
+            </ol>
+
+            <h3>3. 第三者提供の制限</h3>
+            <p>当社は、法令に基づく場合または人の生命・身体の保護のために必要がある場合（自殺企図の検知等）を除き、あらかじめユーザーの同意を得ることなく第三者に個人情報を提供しません。</p>
+        </div>
+    </section>
+
+    <div class="action-area">
+        <label class="checkbox-wrapper">
+            <input type="checkbox" id="consentCheck" onchange="toggleButton()">
+            <span>上記の内容（重要なお知らせ・利用規約・プライバシーポリシー）を全て確認し、同意します</span>
+        </label>
+        <br>
+        <button id="submitBtn" class="btn-submit" disabled onclick="alert('同意を確認しました。\nサービスを開始します。')">
+            ココトモAI をはじめる
+        </button>
+    </div>
+
+</div>
+
+<script>
+    function toggleButton() {
+        const checkbox = document.getElementById('consentCheck');
+        const button = document.getElementById('submitBtn');
+        button.disabled = !checkbox.checked;
+    }
+</script>
+
+</body>
+</html>
