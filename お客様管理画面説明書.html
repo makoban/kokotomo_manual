@@ -107,6 +107,7 @@
             <li><a href="#user-mgmt"><i class="fa-solid fa-users"></i> ユーザー管理</a></li>
             <li><a href="#survey"><i class="fa-solid fa-chart-simple"></i> アンケート管理</a></li>
             <li><a href="#alert"><i class="fa-solid fa-bell"></i> アラート確認</a></li>
+            <li><a href="#leave"><i class="fa-solid fa-calendar-days"></i> 有給管理</a></li>
             <li><a href="#settings"><i class="fa-solid fa-gear"></i> 設定</a></li>
             <li><a href="#faq"><i class="fa-regular fa-circle-question"></i> よくある質問</a></li>
         </ul>
@@ -115,7 +116,7 @@
     <main class="main">
         <header class="doc-header">
             <h1>お客様管理画面 操作説明書</h1>
-            <div class="doc-meta"><span><i class="fa-regular fa-clock"></i> 2025年12月更新</span><span style="margin-left: 20px;"><i class="fa-solid fa-code-branch"></i> Ver 1.5</span></div>
+            <div class="doc-meta"><span><i class="fa-regular fa-clock"></i> 2025年12月18日更新</span><span style="margin-left: 20px;"><i class="fa-solid fa-code-branch"></i> Ver 1.6</span></div>
         </header>
 
         <section id="intro" class="card">
@@ -148,7 +149,8 @@
                 <tr><th>👥 ユーザー管理</th><td>従業員の登録、権限変更、有効/無効の切り替えを行います。</td></tr>
                 <tr><th>📊 アンケート管理</th><td>従業員満足度調査などのアンケートを作成・実施します。</td></tr>
                 <tr><th>🚨 アラート確認</th><td>高ストレス者や緊急キーワードのアラートを確認・対応します。</td></tr>
-                <tr><th>⚙️ 設定</th><td>ログインパスワードの変更などを行います。</td></tr>
+                <tr><th>🗓️ 有給管理</th><td>従業員の有給申請の承認・否認、残数管理を行います。</td></tr>
+                <tr><th>⚠️ 設定</th><td>ログインパスワードの変更などを行います。</td></tr>
             </table>
             <h3>サマリー表示項目</h3>
             <p>画面下部には、現在の利用状況がサマリー表示されます。</p>
@@ -225,6 +227,53 @@
             <ol class="step-list"><li>アラート一覧から対象者を確認</li><li>必要に応じて本人と面談等を実施</li><li>対応完了後「対応済み」ボタンをクリック</li></ol>
             <div class="box box-danger"><i class="fa-solid fa-bell"></i><div><strong>緊急アラートについて</strong><br>緊急アラートは即座に対応してください。必要に応じて専門家（産業医等）への連携をお願いします。</div></div>
             <div class="box box-info"><i class="fa-solid fa-shield-halved"></i><div><strong>プライバシー保護</strong><br>アラート内容には個別の会話内容は含まれません。プライバシーは保護されています。</div></div>
+        </section>
+
+        <section id="leave" class="card">
+            <h2>🗓️ 有給管理</h2>
+            <p>従業員の有給休暇申請の承認・否認、残数管理、付与ルールの設定を行います。</p>
+            
+            <h3>■ 有給管理の概要</h3>
+            <p>有給管理機能を利用するには、まず<strong>有給管理者</strong>を設定する必要があります。<br>有給管理者が設定されると、従業員のLINE Botに「有給管理」メニューが表示されます。</p>
+            
+            <h3>■ 画面構成</h3>
+            <table>
+                <tr><th>申請一覧</th><td>従業員からの有給申請を一覧表示。承認・否認・保留の操作ができます。</td></tr>
+                <tr><th>従業員別台帳</th><td>従業員ごとの有給残数、入社日、申請履歴を確認・編集できます。</td></tr>
+                <tr><th>有給設定</th><td>有給管理者の指定、付与ルールの設定を行います。</td></tr>
+            </table>
+            
+            <h3>■ 有給管理者の設定</h3>
+            <ol class="step-list">
+                <li>「有給管理」メニューを開く</li>
+                <li>「有給設定」タブを選択</li>
+                <li>「有給管理者」のドロップダウンから担当者を選択</li>
+                <li>「保存」ボタンをクリック</li>
+            </ol>
+            <div class="box box-info"><i class="fa-solid fa-user-tie"></i><div><strong>有給管理者について</strong><br>有給管理者は1名のみ指定できます。管理者権限を持つユーザーと兼任することも可能です。</div></div>
+            
+            <h3>■ 申請の承認・否認</h3>
+            <ol class="step-list">
+                <li>「申請一覧」タブを開く</li>
+                <li>「未処理」の申請を確認</li>
+                <li>内容を確認し、「承認」「否認」「保留」を選択</li>
+                <li>否認の場合は理由を入力（任意）</li>
+            </ol>
+            <div class="box box-warning"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>承認後の注意</strong><br>承認すると、申請者の有給残数から自動的に申請日数が差し引かれます。一度承認した申請は取り消しできません。</div></div>
+            
+            <h3>■ 付与ルールの設定</h3>
+            <p>勤続年数に応じた有給付与日数を設定できます。デフォルトでは労働基準法の法定基準が設定されています。</p>
+            <table>
+                <tr><th>勤続年数</th><th>付与日数（法定）</th></tr>
+                <tr><td>6ヶ月</td><td>10日</td></tr>
+                <tr><td>1年6ヶ月</td><td>11日</td></tr>
+                <tr><td>2年6ヶ月</td><td>12日</td></tr>
+                <tr><td>3年6ヶ月</td><td>14日</td></tr>
+                <tr><td>4年6ヶ月</td><td>16日</td></tr>
+                <tr><td>5年6ヶ月</td><td>18日</td></tr>
+                <tr><td>6年6ヶ月以上</td><td>20日（上限）</td></tr>
+            </table>
+            <div class="box box-info"><i class="fa-solid fa-clock"></i><div><strong>有効期限について</strong><br>有給休暇は付与日から2年間有効です。期限を過ぎると自動的に失効します。</div></div>
         </section>
 
         <section id="settings" class="card">

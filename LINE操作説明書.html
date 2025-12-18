@@ -119,6 +119,7 @@
             <li><a href="#report"><i class="fa-solid fa-chart-pie"></i> 相談通信簿</a></li>
             <li><a href="#profile"><i class="fa-regular fa-id-card"></i> プロフィール</a></li>
             <li><a href="#search"><i class="fa-solid fa-magnifying-glass"></i> 資料検索</a></li>
+            <li><a href="#leave"><i class="fa-solid fa-calendar-days"></i> 有給管理</a></li>
             <li><a href="#emergency"><i class="fa-solid fa-truck-medical"></i> 緊急時の対応</a></li>
             <li><a href="#faq"><i class="fa-regular fa-circle-question"></i> よくある質問</a></li>
         </ul>
@@ -127,7 +128,7 @@
     <div class="main">
         <header class="doc-header">
             <h1>LINE Bot 操作説明書</h1>
-            <div class="doc-meta"><span>Ver 1.0</span> | <span>従業員様向け</span></div>
+            <div class="doc-meta"><span>Ver 1.1</span> | <span>従業員様向け</span> | <span>最終更新: 2025-12-18</span></div>
         </header>
 
         <section id="intro" class="card">
@@ -135,7 +136,7 @@
             <p>ココトモAIは、LINE上で動作する企業向けメンタルヘルスサポートAIです。<br>画面下部のメニュー（QuickReply）から各機能を利用できます。</p>
             <div class="line-mock"><div class="line-header-mock"><span>14:30</span><span>ココトモちゃん</span><i class="fa-solid fa-bars"></i></div><div class="chat-row"><div class="avatar">🐱</div><div class="bubble bubble-bot">こんにちは！何かお手伝いできることはありますか？</div></div><div class="quick-reply-container"><div class="quick-reply-pill"><i class="fa-regular fa-paper-plane"></i> 💬メッセージ送信</div><div class="quick-reply-pill"><i class="fa-regular fa-comments"></i> 💭悩み相談</div><div class="quick-reply-pill"><i class="fa-solid fa-clock-rotate-left"></i> 📋過去の記録</div><div class="quick-reply-pill"><i class="fa-solid fa-chart-pie"></i> 📊相談通信簿</div></div></div>
             <h3>📋 メニュー一覧</h3>
-            <table><tr><th>💬 メッセージ送信</th><td>同僚や上司に匿名/実名でメッセージを送信</td></tr><tr><th>💭 悩み相談</th><td>5W1H形式で悩みを整理・記録、AIがスコアリング</td></tr><tr><th>📋 過去の記録</th><td>これまでの相談記録を一覧表示</td></tr><tr><th>📊 相談通信簿</th><td>組織全体と個人のストレス傾向を可視化</td></tr><tr><th>👤 プロフィール</th><td>自分のプロフィールを確認・編集</td></tr><tr><th>📚 厚労省資料検索</th><td>厚生労働省の公式資料から情報を検索</td></tr><tr><th>🏢 社内資料検索</th><td>会社独自の資料やマニュアルを検索</td></tr></table>
+            <table><tr><th>💬 メッセージ送信</th><td>同僚や上司に匿名/実名でメッセージを送信</td></tr><tr><th>💭 悩み相談</th><td>5W1H形式で悩みを整理・記録、AIがスコアリング</td></tr><tr><th>📋 過去の記録</th><td>これまでの相談記録を一覧表示</td></tr><tr><th>📊 相談通信簿</th><td>組織全体と個人のストレス傾向を可視化</td></tr><tr><th>👤 プロフィール</th><td>自分のプロフィールを確認・編集</td></tr><tr><th>📚 厚労省資料検索</th><td>厚生労働省の公式資料から情報を検索</td></tr><tr><th>🏢 社内資料検索</th><td>会社独自の資料やマニュアルを検索</td></tr><tr><th>🗓️ 有給管理</th><td>有給残数の確認・有給休暇の申請（設定済みの場合のみ）</td></tr></table>
         </section>
 
         <section id="message" class="card">
@@ -208,6 +209,73 @@
             <div class="line-mock"><div class="line-header-mock"><span>10:36</span><span>ココトモちゃん</span><span></span></div><div class="chat-row user"><div class="bubble bubble-user">有給申請の方法</div></div><div class="chat-row"><div class="avatar">🐱</div><div class="bubble bubble-bot">就業規則によると、有給休暇の申請は原則として「3日前まで」に「勤怠管理システム」から行う必要があります。</div></div><div class="quick-reply-container"><div class="quick-reply-pill">社内資料</div><div class="quick-reply-pill">厚労省資料</div></div></div>
             <div class="box box-warn"><i class="fa-solid fa-circle-exclamation"></i><div>検索できる資料は会社ごとに異なります。詳細は管理者にお問い合わせください。</div></div>
             <p><strong>検索例:</strong> 「有給申請の方法」「経費精算のやり方」「新人研修の内容」など</p>
+        </section>
+
+        <section id="leave" class="card">
+            <h2>🗓️ 有給管理</h2>
+            <p>有給休暇の残数確認、申請、履歴確認ができます。<br><strong>※ この機能は会社で有給管理者が設定されている場合のみ利用できます。</strong></p>
+            
+            <h3>■ 有給残数を確認する</h3>
+            <ol class="step-list">
+                <li>メニューから「🗓️有給管理」をタップ</li>
+                <li>現在の有給残数が表示されます</li>
+            </ol>
+            
+            <h3>■ 有給を申請する</h3>
+            <ol class="step-list">
+                <li>「有給を申請する」をタップ</li>
+                <li>休暇タイプを選択（全休 / 午前半休 / 午後半休）</li>
+                <li>カレンダーから日付を選択（連続日も可）</li>
+                <li>内容を確認して「申請する」をタップ</li>
+                <li>有給管理者に申請が送信されます</li>
+            </ol>
+            
+            <h3>■ 休暇タイプ</h3>
+            <table>
+                <tr><th>全休（1日）</th><td>終日の休暇。残数から1日消費されます。</td></tr>
+                <tr><th>午前半休（0.5日）</th><td>午前のみの休暇。残数から0.5日消費されます。</td></tr>
+                <tr><th>午後半休（0.5日）</th><td>午後のみの休暇。残数から0.5日消費されます。</td></tr>
+            </table>
+            
+            <h3>■ 申請後の流れ</h3>
+            <table>
+                <tr><th>承認</th><td>有給管理者が承認すると、残数から申請日数が差し引かれます。LINEで通知が届きます。</td></tr>
+                <tr><th>否認</th><td>有給管理者が否認すると、理由とともにLINEで通知が届きます。残数は変わりません。</td></tr>
+                <tr><th>保留</th><td>有給管理者が保留中の場合、後日対応されます。</td></tr>
+            </table>
+            
+            <div class="box box-info"><i class="fa-solid fa-circle-info"></i><div><strong>注意事項</strong><br>
+                <ul style="margin:0; padding-left:20px;">
+                    <li>残数が0の場合は申請できません</li>
+                    <li>残数を超える日数は申請できません</li>
+                    <li>有給は付与日から2年で失効します</li>
+                </ul>
+            </div></div>
+            
+            <div class="line-mock">
+                <div class="line-header-mock"><span>10:30</span><span>ココトモちゃん</span><span></span></div>
+                <div class="chat-row user"><div class="bubble bubble-user">有給</div></div>
+                <div class="chat-row">
+                    <div class="avatar">🐱</div>
+                    <div class="flex-card">
+                        <div class="flex-header"><i class="fa-solid fa-calendar-days"></i> 有給休暇</div>
+                        <div class="flex-body">
+                            <div class="flex-label">有給残数</div>
+                            <div class="flex-val" style="font-size:1.5rem; color:#06c755;">10.0日</div>
+                            <div style="font-size:12px; color:#888; margin-top:5px;">有効期限: 2026/04/01</div>
+                        </div>
+                        <div class="flex-btn-group">
+                            <div class="flex-btn btn-green">有給を申請する</div>
+                            <div class="flex-btn btn-gray">履歴を見る</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-reply-container">
+                    <div class="quick-reply-pill">有給を申請する</div>
+                    <div class="quick-reply-pill">履歴を見る</div>
+                    <div class="quick-reply-pill">メインメニューに戻る</div>
+                </div>
+            </div>
         </section>
 
         <section id="emergency" class="card" style="border-left: 5px solid #dc3545;">
